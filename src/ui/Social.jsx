@@ -8,7 +8,7 @@ import {
 import { GOLDEN_DAYS, raceEntries } from '../model/rules.js'
 import { HOUR, DAY, formatHm, formatDate, formatDateTime, formatYmd, agoText, ymdToEpochDay, epochDayToYmd, ymdOf, epochDayStart, goalDayStart } from '../model/time.js'
 import { withAlpha, languageFill, LANGUAGE_COLORS_BRIGHT, GRADIENTS, PRESETS, presetLabel, schemeFor, dimColor, deepened, isDarkFor } from '../model/theme.js'
-import { Dialog, Confirm, Seg, Switch, SettingRow, toast, copyText, share, Spinner, Bolt, TypeIcon, TypeLabel, Icon, StreakBadge, MomentumPill, displayEmoji, firstGrapheme } from './common.jsx'
+import { Dialog, SubScreen, useSubScreen, Confirm, Seg, Switch, SettingRow, toast, copyText, share, Spinner, Bolt, TypeIcon, TypeLabel, Icon, StreakBadge, MomentumPill, displayEmoji, firstGrapheme } from './common.jsx'
 import { Ring } from './Ring.jsx'
 import { useCatalog, AnimalPhoto, AnimalCardView, RarityBadge, CardStage, Floaty, GlowPill, FoilSheen, holoClass, glowColors, RARITY_GRADIENT } from './Zoo.jsx'
 import { RARITY_COLOR, RARITY_LABEL } from '../model/zoo.js'
@@ -36,17 +36,22 @@ function useRaceStatus() {
 export function Social() {
   const [setup, setSetup] = useState(false)
   const [me, setMe] = useState(false)
+  const [settings, setSettings] = useState(false)
+  useSubScreen(settings)
   if (!raceConfigured() || setup) return <RaceSetup onDone={() => setSetup(false)} first={!raceConfigured()} />
   return (
     <>
+      {settings && <RaceSettingsPage onBack={() => setSettings(false)} />}
+      <div style={settings ? 'display:none' : undefined}>
       {/* You - your profile, from the corner, like the phone. */}
       <div class="row" style="align-items:center;gap:4px;margin-bottom:16px">
         <h1 class="page-title grow" style="margin:0">Social</h1>
         <MyAvatar onClick={() => setMe(true)} />
       </div>
       <div class="social-layout">
-        <div class="social-main"><Race onEditName={() => setSetup(true)} onOpenMe={() => setMe(true)} /></div>
+        <div class="social-main"><Race onEditName={() => setSetup(true)} onOpenMe={() => setMe(true)} onOpenSettings={() => setSettings(true)} /></div>
         <aside class="social-friends"><Friends /></aside>
+      </div>
       </div>
       {me && <MyProfileSheet onClose={() => setMe(false)} />}
     </>
@@ -97,14 +102,13 @@ function RaceSetup({ onDone, first }) {
  * Race
  * --------------------------------------------------------------------------------------------- */
 
-function Race({ onEditName, onOpenMe }) {
+function Race({ onEditName, onOpenMe, onOpenSettings }) {
   const s = useStore()
   const [headerMenu, setHeaderMenu] = useState(false)
   const status = useRaceStatus()
   const now = useNow(30000)
   const [create, setCreate] = useState(false)
   const [join, setJoin] = useState(false)
-  const [settings, setSettings] = useState(false)
   const [pickedRace, setPickedRace] = useState(null)
   const [completedChoice, setCompletedChoice] = useState(null)
   useEffect(() => {
@@ -130,7 +134,7 @@ function Race({ onEditName, onOpenMe }) {
     <button onClick={() => { close(); setJoin(true) }}><Icon name="flag" size={20} />Join with a code</button>
     <button onClick={() => { close(); setCreate(true) }}><Icon name="add" size={20} />New event</button>
     <button onClick={() => { close(); sync() }}><Icon name="refresh" size={20} />Refresh</button>
-    <button onClick={() => { close(); setSettings(true) }}><Icon name="brush" size={20} />Race settings</button>
+    <button onClick={() => { close(); onOpenSettings() }}><Icon name="brush" size={20} />Race settings</button>
     <button onClick={() => { close(); onEditName() }}><Icon name="edit" size={20} />Name &amp; emoji</button>
   </>
   const foldRacerLine = !!shownRace // both looks: who you race as lives in the race's own menu
@@ -190,7 +194,6 @@ function Race({ onEditName, onOpenMe }) {
       </>}
       {create && <CreateRaceDialog onClose={() => setCreate(false)} />}
       {join && <JoinDialog onClose={() => setJoin(false)} />}
-      {settings && <RaceSettingsDialog onClose={() => setSettings(false)} />}
     </div>
   )
 }
@@ -1131,11 +1134,11 @@ function JoinDialog({ onClose }) {
   )
 }
 
-function RaceSettingsDialog({ onClose }) {
+function RaceSettingsPage({ onBack }) {
   const s = useStore()
   const colors = barColors(s)
   return (
-    <Dialog title="Race settings" onClose={onClose} actions={<button class="btn" onClick={onClose}>Done</button>}>
+    <SubScreen title="Race settings" onBack={onBack}>
       <div class="muted small" style="margin-bottom:12px">These only change the Race tab.</div>
       <div style="font-weight:600;margin-bottom:8px">Bar colors</div>
       <div class="chips">
@@ -1161,7 +1164,7 @@ function RaceSettingsDialog({ onClose }) {
         {AUTO_LINE.concat(LANGUAGE_COLORS_BRIGHT).map((c) => <button key={c} class={`swatch ${s.race.chartColor === c.toUpperCase() ? 'on' : ''}`} style={{ background: c }} onClick={() => update((st) => { st.race.chartColor = c.toUpperCase() })} />)}
       </div>
       <div class="muted tiny" style="margin-top:12px">Listening is shown in {colors.listening.startsWith('var') ? 'the theme colour' : colors.listening}.</div>
-    </Dialog>
+    </SubScreen>
   )
 }
 

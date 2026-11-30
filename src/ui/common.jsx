@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'preact/hooks'
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { createPortal } from 'preact/compat'
 import { GRADIENTS, LANGUAGE_COLORS, LANGUAGE_COLORS_BRIGHT, languageFill, luminance, withAlpha, deepened, isDarkFor } from '../model/theme.js'
 import { getState } from '../store.js'
@@ -39,6 +39,38 @@ export function Dialog({ title, onClose, children, actions, wide, sheet = true, 
     </div>,
     document.body,
   )
+}
+
+/** A page a level into a tab, with the phone's back-arrow header. Settings are always one of these, never a Dialog.
+ *  [title] can be a heading of its own (a language's name, changed in place); [actions] go at the foot. */
+export function SubScreen({ title, onBack, actions, children }) {
+  const head = useRef(null)
+  // As in Dialog: a new language's name is there to type.
+  useEffect(() => { head.current?.querySelector('[autofocus]')?.focus() }, [])
+  return (
+    <>
+      <div ref={head} class="row" style="margin:0 0 12px -12px">
+        <button class="icon-btn" title="Back" onClick={onBack}><Icon name="arrow_back" /></button>
+        {typeof title === 'string' ? <h1>{title}</h1> : <div class="grow" style="min-width:0">{title}</div>}
+      </div>
+      {children}
+      {actions && <div class="dialog-actions">{actions}</div>}
+    </>
+  )
+}
+
+/** For a page that SubScreens open over, and stay hidden under (rather than being taken away, so what was unfolded
+ *  still is): a SubScreen starts at its top, and going back returns to the same place. */
+export function useSubScreen(open) {
+  const was = useRef(false)
+  const y = useRef(0)
+  // Before the page is hidden, which would move it.
+  if (open && !was.current) y.current = window.scrollY
+  useLayoutEffect(() => {
+    if (open === was.current) return
+    was.current = open
+    window.scrollTo(0, open ? 0 : y.current)
+  }, [open])
 }
 
 /** First day of the week for this browser's locale (1 = Monday ... 7 = Sunday). */

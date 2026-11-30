@@ -9,11 +9,11 @@ import { AccountSection } from './Account.jsx'
 import { BackgroundImage, CustomThemeTiles } from './CustomLook.jsx'
 import { RESUME_HIDE_CHOICES, resumeHideLabel } from './timers.js'
 import { setArachnophobia } from '../model/zoo.js'
-import { CategoriesDialog } from './Categories.jsx'
-import { ImportHistoryDialog } from './ImportHistory.jsx'
+import { CategoriesPage } from './Categories.jsx'
+import { ImportHistoryPage } from './ImportHistory.jsx'
 import { makeRecord } from '../model/importHistory.js'
 import { CategoryGoalFields, withCategoryGoals } from './Home.jsx'
-import { Dialog, Confirm, Switch, SettingRow, Block, Seg, ColorTile, GoalModeChoice, LanguageChip, Spinner, TypeIcon, TypeLabel, Icon, toast } from './common.jsx'
+import { Dialog, SubScreen, useSubScreen, Confirm, Switch, SettingRow, Block, Seg, ColorTile, GoalModeChoice, LanguageChip, Spinner, TypeIcon, TypeLabel, Icon, toast } from './common.jsx'
 
 const SCRIPTS = [
   ['CYRILLIC_RUSSIAN', 'Russian', 'Cyrillic script'], ['CYRILLIC_UKRAINIAN', 'Ukrainian', 'і, ї, є, ґ'], ['JAPANESE_KANA', 'Japanese', 'hiragana / katakana'],
@@ -22,16 +22,14 @@ const SCRIPTS = [
 ]
 
 /** Settings, in the phone's blocks: Appearance, Languages, Tracking, Race, Zoo, Backup, App.
- *  Appearance and Your devices open as their own screens, as they do on the phone. */
+ *  Appearance, Your devices, a language, Categories and Import history open as their own screens, as they do on the phone. */
 export function Settings({ params, nav }) {
   const s = useStore()
-  const [view, setView] = useState(null) // null | 'appearance' | 'account'
+  const [view, setView] = useState(null) // null | 'appearance' | 'account' | 'categories' | 'history'
   const [editing, setEditing] = useState(null)
   const [importKind, setImportKind] = useState(null)
   const [phone, setPhone] = useState(null)
   const [restore, setRestore] = useState(null)
-  const [categoriesOpen, setCategoriesOpen] = useState(false)
-  const [historyOpen, setHistoryOpen] = useState(false)
   const history = useImportHistory()
   const languages = s.profiles.filter((p) => !p.isAnki).sort((a, b) => a.sortOrder - b.sortOrder)
   const categories = s.settings.customCategories || []
@@ -51,11 +49,19 @@ export function Settings({ params, nav }) {
     input.click()
   }
 
-  if (view === 'appearance') return <SubScreen title="Appearance" onBack={() => setView(null)}><Appearance /></SubScreen>
-  if (view === 'account') return <SubScreen title="Your devices" onBack={() => setView(null)}><AccountSection /></SubScreen>
+  const back = () => setView(null)
+  // A language can go while it's open (deleted on another device).
+  const sub = editing === 'new' || s.profiles.some((p) => p.id === editing) ? <LanguageEdit key={editing} id={editing} onClose={() => setEditing(null)} />
+    : view === 'appearance' ? <SubScreen title="Appearance" onBack={back}><Appearance /></SubScreen>
+      : view === 'account' ? <SubScreen title="Your devices" onBack={back}><AccountSection /></SubScreen>
+        : view === 'categories' ? <CategoriesPage onBack={back} />
+          : view === 'history' ? <ImportHistoryPage onBack={back} /> : null
+  useSubScreen(!!sub)
 
   return (
-    <div class="settings-page">
+    <>
+    {sub}
+    <div class="settings-page" style={sub ? 'display:none' : undefined}>
       <h1 class="page-title">Settings</h1>
 
       {/* Most-reached-for first, set-once things last - the phone's order. */}
@@ -73,7 +79,7 @@ export function Settings({ params, nav }) {
       </Block>
 
       <Block collapsible icon="timer" title="Tracking">
-        <SettingRow icon="category" title="Add categories" onClick={() => setCategoriesOpen(true)}
+        <SettingRow icon="category" title="Add categories" onClick={() => setView('categories')}
           hint={categories.length ? categories.map((c) => c.name).join(', ') : 'Kinds of activity of your own, next to Listening, Reading and Study.'} />
         <SettingRow icon="play_arrow" title="Resume button" hint="How long Home offers your last session again after it ends.">
           <ResumeHideStepper minutes={s.settings.resumeHideMinutes ?? 60} />
@@ -131,7 +137,7 @@ export function Settings({ params, nav }) {
         <SettingRow icon="translate" title="Import from PolyLogger" hint="The CSV PolyLogger exports." onClick={() => pickFile('.csv,text/csv', true, (files) => setImportKind({ kind: 'polylogger', files }))} />
         {/* What each import brought in and where it went - shown once there's any. */}
         {(importedCount(s, 'toggl') + importedCount(s, 'polylogger') > 0 || history.length > 0) && (
-          <SettingRow icon="history" title="Import history" hint="Where everything you imported went, and what was left out" onClick={() => setHistoryOpen(true)} />
+          <SettingRow icon="history" title="Import history" hint="Where everything you imported went, and what was left out" onClick={() => setView('history')} />
         )}
       </Block>
 
@@ -142,25 +148,10 @@ export function Settings({ params, nav }) {
         </div>
       </Block>
 
-      {editing != null && <LanguageEdit id={editing} onClose={() => setEditing(null)} />}
-      {categoriesOpen && <CategoriesDialog onClose={() => setCategoriesOpen(false)} />}
-      {importKind && <ImportDialog kind={importKind.kind} files={importKind.files} onClose={() => setImportKind(null)} onOpenHistory={() => setHistoryOpen(true)} />}
-      {historyOpen && <ImportHistoryDialog onClose={() => setHistoryOpen(false)} />}
+      {importKind && <ImportDialog kind={importKind.kind} files={importKind.files} onClose={() => setImportKind(null)} onOpenHistory={() => setView('history')} />}
       {phone && <PhoneImportDialog data={phone} onClose={() => setPhone(null)} />}
       {restore && <Confirm title="Restore this backup?" text="Everything in this browser will be replaced with the backup." confirmLabel="Restore" danger onConfirm={() => { replaceState(restore); toast('Backup restored') }} onClose={() => setRestore(null)} />}
     </div>
-  )
-}
-
-/** A screen opened from Settings, with the phone's back-arrow header. */
-function SubScreen({ title, onBack, children }) {
-  return (
-    <>
-      <div class="row" style="margin:0 0 12px -12px">
-        <button class="icon-btn" title="Back" onClick={onBack}><Icon name="arrow_back" /></button>
-        <h1>{title}</h1>
-      </div>
-      {children}
     </>
   )
 }
@@ -216,10 +207,10 @@ function LanguageEdit({ id, onClose }) {
     // Like the phone's language settings: the language itself, its daily goal, then how it's
     // recognised - short labels, at most one line of help each.
     // The title is the name, edited in place (no second name box); the star marks the main language.
-    <Dialog title={<span class="lang-title">
+    <SubScreen title={<span class="lang-title">
       <input class="lang-title-input" style={{ color: p.colorHex, caretColor: p.colorHex }} aria-label="Language name" placeholder="Language name" value={p.name} autoFocus={!existing} onInput={(e) => set('name', e.currentTarget.value)} />
       <button class="icon-btn" title={p.isMain ? 'Main language - tap to unmark' : 'Make this the main language'} aria-pressed={!!p.isMain} style={{ color: p.isMain ? p.colorHex : undefined }} onClick={() => set('isMain', !p.isMain)}>{p.isMain ? '★' : '☆'}</button>
-    </span>} onClose={onClose} actions={<>
+    </span>} onBack={onClose} actions={<>
       {existing && <button class="btn text danger" onClick={() => setDel(true)}>Delete language</button>}
       <span class="spacer" />
       <button class="btn text" onClick={onClose}>Cancel</button>
@@ -277,7 +268,7 @@ function LanguageEdit({ id, onClose }) {
       </div>
       {del && <Confirm title="Delete this language?" text={`"${p.name}" will be permanently deleted, along with its goals. Entries already logged under it stay in your history, but lose their language. This can't be undone.`}
         confirmLabel="Delete" danger onConfirm={() => { deleteProfile(existing.id); onClose() }} onClose={() => setDel(false)} />}
-    </Dialog>
+    </SubScreen>
   )
 }
 

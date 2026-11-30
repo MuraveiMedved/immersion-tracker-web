@@ -1,4 +1,4 @@
-// Settings > Backup > Import history (the phone's ImportHistorySheet.kt): every Toggl / PolyLogger
+// Settings > Backup > Import history (the phone's ImportHistoryScreen.kt): every Toggl / PolyLogger
 // import, where each group in it went (or that it was left out), and a tap to count a group
 // differently - Listening, Reading, Study, Music or a category of your own, made right there.
 import { useEffect, useMemo, useState } from 'preact/hooks'
@@ -7,7 +7,7 @@ import { summaries, totals, rowsOf, withGroup, earlierGroups, reconstruct } from
 import { customType, typeLabel } from '../model/rules.js'
 import { formatHm } from '../model/time.js'
 import { NewCategoryDialog } from './Categories.jsx'
-import { Dialog, Confirm, Icon, TypeIcon, toast } from './common.jsx'
+import { Dialog, SubScreen, Confirm, Icon, TypeIcon, toast } from './common.jsx'
 
 const SOURCE_NAME = { toggl: 'Toggl Track', polylogger: 'PolyLogger' }
 const CATEGORY_PALETTE = ['#E0A15E', '#5EB8A8', '#D9779A', '#8E9BE6', '#B39363', '#7CB86A']
@@ -37,7 +37,7 @@ function destLabel(type, profile) {
   return profile ? `${typeLabel(type)} in ${profile.name}` : `${typeLabel(type)}, no language`
 }
 
-export function ImportHistoryDialog({ onClose }) {
+export function ImportHistoryPage({ onBack }) {
   const s = useStore()
   const records = useImportHistory()
   const categories = s.settings.customCategories || []
@@ -67,7 +67,7 @@ export function ImportHistoryDialog({ onClose }) {
   }
 
   return (
-    <Dialog wide title="Import history" onClose={onClose} actions={<button class="btn text" onClick={onClose}>Done</button>}>
+    <SubScreen title="Import history" onBack={onBack}>
       <div class="col" style="gap:12px">
         <p class="muted small" style="margin:0">Each import from Toggl Track and PolyLogger, and where everything in it went. Open one to count a part differently, or bring in what was left out.</p>
         {!records.length && !earlier.length && (
@@ -132,7 +132,7 @@ export function ImportHistoryDialog({ onClose }) {
           if (r.record) saveImportHistory(getImportHistory().filter((x) => x.id !== r.record.id))
           toast(`${gone} sessions removed`)
         }} onClose={() => setRemoving(null)} />}
-    </Dialog>
+    </SubScreen>
   )
 }
 

@@ -1,19 +1,19 @@
-// Settings > Tracking > Categories (the phone's CategoriesSheet.kt): the user's own kinds of activity -
+// Settings > Tracking > Categories (the phone's CategoriesScreen.kt): the user's own kinds of activity -
 // each a name, one of 30 icons and whether it counts as immersion. Made here, they appear wherever
 // Listening / Reading / Study do: goals, Add a session, an entry's type, Stats.
 import { useState } from 'preact/hooks'
 import { useStore, saveCustomCategory, deleteCustomCategory, customCategorySessionCount, PODCAST, READING, ANKI } from '../store.js'
 import { CATEGORY_ICON_KEYS, CATEGORY_NAME_MAX, DEFAULT_CATEGORY_ICON, BUILT_IN_TYPE_NAMES, categoryIconKey, customType, newCategoryId, typeLabel } from '../model/rules.js'
-import { Dialog, Switch, SettingRow, Icon, TypeIcon, toast } from './common.jsx'
+import { Dialog, SubScreen, Switch, SettingRow, Icon, TypeIcon, toast } from './common.jsx'
 
 /** The list: each category (tap to edit, the bin to delete), then Add a category. */
-export function CategoriesDialog({ onClose }) {
+export function CategoriesPage({ onBack }) {
   const s = useStore()
   const categories = s.settings.customCategories || []
   const [editing, setEditing] = useState(null)
   const [deleting, setDeleting] = useState(null)
   return (
-    <Dialog title="Categories" onClose={onClose} actions={<button class="btn text" onClick={onClose}>Done</button>}>
+    <SubScreen title="Categories" onBack={onBack}>
       <div class="col" style="gap:8px">
         <p class="muted small" style="margin:0">Kinds of activity of your own, next to Listening, Reading and Study. Each can have its own daily goal in every language, its own sessions and a filter in Stats.</p>
         {!categories.length && (
@@ -39,7 +39,7 @@ export function CategoriesDialog({ onClose }) {
         takenNames={categories.filter((c) => c.id !== editing.id).map((c) => c.name.toLowerCase())}
         onClose={() => setEditing(null)} />}
       {deleting && <CategoryDeleteDialog category={deleting} others={categories.filter((c) => c.id !== deleting.id)} onClose={() => setDeleting(null)} />}
-    </Dialog>
+    </SubScreen>
   )
 }
 
