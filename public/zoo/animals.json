@@ -19084,7 +19084,12 @@
   "status": "",
   "image": "zoo/img/pachycephalosaurus.webp",
   "credit": "DataBase Center for Life Science (DBCLS) · CC BY 4.0",
-  "url": "https://en.wikipedia.org/wiki/Pachycephalosaurus"
+  "url": "https://en.wikipedia.org/wiki/Pachycephalosaurus",
+  "frame": {
+   "x": 0.5,
+   "y": 0.397,
+   "zoom": 1.0
+  }
  },
  {
   "id": "humpback_whale",
@@ -22744,6 +22749,37 @@
   "url": "https://en.wikipedia.org/wiki/Northwest_African_cheetah"
  },
  {
+  "id": "asiatic_lion",
+  "rarity": "orange",
+  "name": "Asiatic lion",
+  "scientific": "Panthera leo leo",
+  "blurb": "Lion population in India",
+  "fact": "Once ranged from Greece to India - now lives wild in a single forest in Gujarat.",
+  "stats": [
+   {
+    "label": "Wild population",
+    "value": "~700"
+   },
+   {
+    "label": "Range",
+    "value": "Gir Forest, India"
+   },
+   {
+    "label": "Mane",
+    "value": "Shorter, belly fold"
+   }
+  ],
+  "status": "Endangered",
+  "image": "zoo/img/asiatic_lion.webp",
+  "credit": "0720reemagupta · CC BY-SA 4.0",
+  "url": "https://en.wikipedia.org/wiki/Asiatic_lion",
+  "frame": {
+   "x": 0.486,
+   "y": 0.5,
+   "zoom": 1.0
+  }
+ },
+ {
   "id": "clouded_leopard",
   "rarity": "rainbow",
   "name": "Clouded leopard",
@@ -23053,32 +23089,6 @@
   "image": "zoo/img/amur_leopard.webp",
   "credit": "William Warby · CC BY 2.0",
   "url": "https://en.wikipedia.org/wiki/Amur_leopard"
- },
- {
-  "id": "asiatic_lion",
-  "rarity": "rainbow",
-  "name": "Asiatic lion",
-  "scientific": "Panthera leo leo",
-  "blurb": "Lion population in India",
-  "fact": "Once ranged from Greece to India - now lives wild in a single forest in Gujarat.",
-  "stats": [
-   {
-    "label": "Wild population",
-    "value": "~700"
-   },
-   {
-    "label": "Range",
-    "value": "Gir Forest, India"
-   },
-   {
-    "label": "Mane",
-    "value": "Shorter, belly fold"
-   }
-  ],
-  "status": "Endangered",
-  "image": "zoo/img/asiatic_lion.webp",
-  "credit": "0720reemagupta · CC BY-SA 4.0",
-  "url": "https://en.wikipedia.org/wiki/Asiatic_lion"
  },
  {
   "id": "bald_eagle",
