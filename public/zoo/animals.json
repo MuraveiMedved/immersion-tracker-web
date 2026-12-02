@@ -12656,12 +12656,12 @@
   ],
   "status": "",
   "image": "zoo/img/yutyrannus.webp",
-  "credit": "Laika ac from USA · CC BY-SA 2.0",
+  "credit": "Alopesc · CC BY-SA 4.0",
   "url": "https://en.wikipedia.org/wiki/Yutyrannus",
   "frame": {
-   "x": 0.599,
-   "y": 0.438,
-   "zoom": 1.21
+   "x": 0.36,
+   "y": 0.5,
+   "zoom": 1.0
   }
  },
  {
@@ -13034,10 +13034,10 @@
   ],
   "status": "",
   "image": "zoo/img/deinonychus.webp",
-  "credit": "Emily Willoughby (e.deinonychus@gmail.com http://emilywilloughby.artworkfolio.co · CC BY-SA 3.0",
+  "credit": "Fred Wierum · CC BY-SA 4.0",
   "url": "https://en.wikipedia.org/wiki/Deinonychus",
   "frame": {
-   "x": 0.347,
+   "x": 0.4,
    "y": 0.5,
    "zoom": 1.0
   }
@@ -16414,13 +16414,8 @@
   ],
   "status": "",
   "image": "zoo/img/pteranodon.webp",
-  "credit": "NobuTamura email:nobu.tamura@yahoo.com www.palaeocritti.com · CC BY-SA 3.0",
-  "url": "https://en.wikipedia.org/wiki/Pteranodon",
-  "frame": {
-   "x": 0.489,
-   "y": 0.5,
-   "zoom": 1.0
-  }
+  "credit": "Heinrich Harder (1858-1935) · Public domain",
+  "url": "https://en.wikipedia.org/wiki/Pteranodon"
  },
  {
   "id": "titanoboa",
@@ -16476,13 +16471,8 @@
   ],
   "status": "Extinct",
   "image": "zoo/img/dodo.webp",
-  "credit": "Julian P. Hume · CC BY 4.0",
-  "url": "https://en.wikipedia.org/wiki/Dodo",
-  "frame": {
-   "x": 0.5,
-   "y": 0.286,
-   "zoom": 1.0
-  }
+  "credit": "Frederick William Frohawk (16 July 1861 - 10 December 1946), an English zoologic · Public domain",
+  "url": "https://en.wikipedia.org/wiki/Dodo"
  },
  {
   "id": "grass_snake",
@@ -18643,13 +18633,8 @@
   ],
   "status": "Least concern",
   "image": "zoo/img/giant_squid.webp",
-  "credit": "Natural History Museum of Denmark · CC BY 4.0",
-  "url": "https://en.wikipedia.org/wiki/Giant_squid",
-  "frame": {
-   "x": 0.381,
-   "y": 0.5,
-   "zoom": 1.0
-  }
+  "credit": "Mgiganteus1 · CC BY-SA 4.0",
+  "url": "https://en.wikipedia.org/wiki/Giant_squid"
  },
  {
   "id": "sperm_whale",
@@ -19580,13 +19565,8 @@
   ],
   "status": "",
   "image": "zoo/img/mamenchisaurus.webp",
-  "credit": "The original uploader was ДиБгд at Russian Wikipedia. · CC BY-SA 3.0",
-  "url": "https://en.wikipedia.org/wiki/Mamenchisaurus",
-  "frame": {
-   "x": 0.688,
-   "y": 0.5,
-   "zoom": 1.0
-  }
+  "credit": "Leoomas · CC BY-SA 4.0",
+  "url": "https://en.wikipedia.org/wiki/Mamenchisaurus"
  },
  {
   "id": "black_mamba",
@@ -19839,10 +19819,10 @@
   ],
   "status": "",
   "image": "zoo/img/brachiosaurus.webp",
-  "credit": "Charles Nye · CC BY-SA 4.0",
+  "credit": "Levi bernardo · CC BY-SA 3.0",
   "url": "https://en.wikipedia.org/wiki/Brachiosaurus",
   "frame": {
-   "x": 0.483,
+   "x": 0.43,
    "y": 0.5,
    "zoom": 1.0
   }
@@ -19870,8 +19850,13 @@
   ],
   "status": "",
   "image": "zoo/img/utahraptor.webp",
-  "credit": "Jaren Wilkey · CC BY-SA 4.0",
-  "url": "https://en.wikipedia.org/wiki/Utahraptor"
+  "credit": "Emily Willoughby (e.deinonychus@gmail.com, http://emilywilloughby.com) · CC BY-SA 3.0",
+  "url": "https://en.wikipedia.org/wiki/Utahraptor",
+  "frame": {
+   "x": 0.3,
+   "y": 0.5,
+   "zoom": 1.0
+  }
  },
  {
   "id": "therizinosaurus",
@@ -20041,10 +20026,10 @@
   ],
   "status": "",
   "image": "zoo/img/ankylosaurus.webp",
-  "credit": "Emily Willoughby · CC BY-SA 4.0",
+  "credit": "Plegadis · CC0",
   "url": "https://en.wikipedia.org/wiki/Ankylosaurus",
   "frame": {
-   "x": 0.698,
+   "x": 0.33,
    "y": 0.5,
    "zoom": 1.0
   }
@@ -20072,10 +20057,10 @@
   ],
   "status": "",
   "image": "zoo/img/argentinosaurus.webp",
-  "credit": "TotalDino · CC BY 4.0",
+  "credit": "Zachi Evenor · CC BY 2.0",
   "url": "https://en.wikipedia.org/wiki/Argentinosaurus",
   "frame": {
-   "x": 0.733,
+   "x": 0.59,
    "y": 0.5,
    "zoom": 1.0
   }
@@ -23196,10 +23181,10 @@
   ],
   "status": "",
   "image": "zoo/img/spinosaurus.webp",
-  "credit": "Stegotyranno · CC BY-SA 4.0",
+  "credit": "User:Mariolanzas · CC BY-SA 4.0",
   "url": "https://en.wikipedia.org/wiki/Spinosaurus",
   "frame": {
-   "x": 0.302,
+   "x": 0.33,
    "y": 0.5,
    "zoom": 1.0
   }
