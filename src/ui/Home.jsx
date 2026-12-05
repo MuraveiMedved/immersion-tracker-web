@@ -767,7 +767,8 @@ function useGoalCardDrag(cards, onSave) {
 /** Home's side menu (the phone's HomeDrawerScaffold): the app's title in Home's own style, then
  *  Stats and All entries (each its own page) with the app's icon badges - [current] marks the one
  *  it's open over, [active] is the playing language for that title style. A tap outside or Escape
- *  closes it. */
+ *  closes it. Opening it blurs the page behind, fades the title in and floats the items in one after
+ *  another (styles.css .side-menu*), like the phone. */
 export function HomeMenu({ nav, onClose, current = null, active = null }) {
   const s = useStore()
   const light = !isDarkFor(s.settings.uiColorPreset)
@@ -784,8 +785,8 @@ export function HomeMenu({ nav, onClose, current = null, active = null }) {
           <Title mode={s.settings.titleStyleMode} active={active} light={light} />
           <div class="version">web ⚡</div>
         </div>
-        <button class={`side-menu-item ${current === 'entries' ? 'on' : ''}`} onClick={() => go('entries')}><span class="badge-ico"><Icon name="list" size={22} /></span>Entries</button>
-        <button class={`side-menu-item ${current === 'stats' ? 'on' : ''}`} onClick={() => go('stats')}><span class="badge-ico"><Icon name="bar_chart" size={22} /></span>Stats</button>
+        <button class={`side-menu-item ${current === 'entries' ? 'on' : ''}`} style="--i:0" onClick={() => go('entries')}><span class="badge-ico"><Icon name="list" size={22} /></span>Entries</button>
+        <button class={`side-menu-item ${current === 'stats' ? 'on' : ''}`} style="--i:1" onClick={() => go('stats')}><span class="badge-ico"><Icon name="bar_chart" size={22} /></span>Stats</button>
       </nav>
     </div>
   )

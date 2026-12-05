@@ -1146,7 +1146,15 @@ textarea.input { resize: vertical; }
 .goal-card:not(.wide).stacked .rings { flex-direction: column; align-items: center; }
 
 /* Home's side menu (HomeMenu): a rounded panel from the left over a dim scrim, like the phone's. */
-.side-menu-scrim { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.4); animation: fade-in .2s ease; }
+/* Opening it (2026-12-05, as the phone): the page behind blurs in quickly, the title fades in, and the items
+   float in one after another, 45ms apart. Where backdrop-filter is missing the scrim is darker instead. */
+.side-menu-scrim { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.5); animation: fade-in var(--dur-fast) var(--ease-enter); }
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .side-menu-scrim { background: rgba(0,0,0,.25); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+}
+.side-menu-head { animation: fade-in var(--dur-standard) var(--ease-enter) both; }
+.side-menu .side-menu-item { animation: float-in .42s cubic-bezier(.34, 1.56, .5, 1) both; animation-delay: calc(60ms + var(--i, 0) * 45ms); }
+@media (prefers-reduced-motion: reduce) { .side-menu-scrim, .side-menu, .side-menu-head, .side-menu .side-menu-item { animation: none; } }
 .side-menu {
   position: absolute; top: 0; bottom: 0; left: 0; width: min(65vw, 300px); padding: 24px 12px;
   /* A faint wash of the theme's colours from the top, fading out by the middle (the phone's HomeDrawer). */
